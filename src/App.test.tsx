@@ -10,7 +10,7 @@ test('presents the three named sections in page order', () => {
   const main = within(screen.getByRole('main'))
   expect(main.getAllByRole('region')).toEqual([
     main.getByRole('region', { name: /^Snap photos and share like\s+never before$/ }),
-    main.getByRole('region', { name: 'Newsletter' }),
+    main.getByRole('region', { name: 'Sed ut perspiciatis unde omnis' }),
     main.getByRole('region', { name: 'Places' }),
   ])
 })
