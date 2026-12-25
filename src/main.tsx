@@ -4,7 +4,7 @@ import '@fontsource/exo-2/latin-400.css'
 import '@fontsource/exo-2/latin-700.css'
 import '@fontsource/montserrat/latin-400.css'
 import '@fontsource/montserrat/latin-700.css'
-import { HomePage } from './pages/home/HomePage'
+import { App } from './App'
 import './styles/tokens.css'
 
 const root = document.getElementById('root')
@@ -15,6 +15,6 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <HomePage />
+    <App />
   </StrictMode>,
 )

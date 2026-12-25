@@ -19,7 +19,8 @@
     "@fontsource/exo-2": "^5.2.0",
     "@fontsource/montserrat": "^5.2.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-router": "^7.18.8"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
