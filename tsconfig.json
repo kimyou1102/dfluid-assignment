@@ -10,5 +10,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "api", "tests", "vite.config.ts"]
+  "include": ["src", "api", "tests", ".storybook", "vite.config.ts"]
 }
