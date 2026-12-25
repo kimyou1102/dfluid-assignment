@@ -48,3 +48,24 @@ test('shows the design copy with the matching profile photos and placeholder lin
     expect(card?.querySelector('img')?.getAttribute('src')).toBe(photo)
   }
 })
+
+test('chooses the profile order on mount and keeps it until the page remounts', () => {
+  const [first, second, third] = expectedCards
+  const shuffledTitles = [second.title, third.title, first.title]
+  const getProfileTitles = () => {
+    const profiles = within(screen.getByRole('region', { name: expectedSectionTitle }))
+    return profiles.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)
+  }
+
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+  const { rerender, unmount } = render(<HomePage />)
+  expect(getProfileTitles()).toEqual(shuffledTitles)
+
+  random.mockReturnValue(0.99)
+  rerender(<HomePage />)
+  expect(getProfileTitles()).toEqual(shuffledTitles)
+
+  unmount()
+  render(<HomePage />)
+  expect(getProfileTitles()).toEqual([first.title, second.title, third.title])
+})
