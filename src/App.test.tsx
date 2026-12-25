@@ -1,0 +1,16 @@
+import { cleanup, render, screen, within } from '@testing-library/react'
+import { afterEach, expect, test } from 'vitest'
+import { App } from './App'
+
+afterEach(cleanup)
+
+test('presents the three named sections in page order', () => {
+  render(<App />)
+
+  const main = within(screen.getByRole('main'))
+  expect(main.getAllByRole('region')).toEqual([
+    main.getByRole('region', { name: 'Profiles' }),
+    main.getByRole('region', { name: 'Newsletter' }),
+    main.getByRole('region', { name: 'Places' }),
+  ])
+})
