@@ -22,6 +22,10 @@ function getNewsletterSection() {
   return screen.getByRole('region', { name: 'Sed ut perspiciatis unde omnis' })
 }
 
+function getBackgroundImage() {
+  return getNewsletterSection().querySelector('picture img')
+}
+
 test('saves the photo after it loads and uses the same photo on re-entry', async () => {
   const fetchMock = vi.fn().mockResolvedValueOnce(Response.json(photo))
   vi.stubGlobal('fetch', fetchMock)
@@ -29,7 +33,7 @@ test('saves the photo after it loads and uses the same photo on re-entry', async
 
   const firstVisit = renderPage()
   const image = await waitFor(() => {
-    const image = getNewsletterSection().querySelector('img')
+    const image = getBackgroundImage()
     expect(image).not.toBeNull()
     return image!
   })
@@ -37,12 +41,15 @@ test('saves the photo after it loads and uses the same photo on re-entry', async
   expect(fetchMock).toHaveBeenCalledWith('/api/background', expect.any(Object))
   expect(localStorage.getItem(storageKey)).toBeNull()
 
+  const email = screen.getByRole<HTMLInputElement>('textbox', { name: 'Subscribe to our newsletter' })
+  fireEvent.change(email, { target: { value: 'email@domain.com' } })
   fireEvent.load(image)
   expect(JSON.parse(localStorage.getItem(storageKey) ?? 'null')).toEqual(photo)
+  expect(email.value).toBe('email@domain.com')
 
   firstVisit.unmount()
   renderPage()
-  expect(getNewsletterSection().querySelector('img')?.getAttribute('src')).toBe(image.getAttribute('src'))
+  expect(getBackgroundImage()?.getAttribute('src')).toBe(image.getAttribute('src'))
   expect(fetchMock).toHaveBeenCalledTimes(1)
 })
 
@@ -60,17 +67,17 @@ test('retries on the next visit when the first request or image load fails', asy
 
   const secondVisit = render(<HomePage />)
   const image = await waitFor(() => {
-    const image = getNewsletterSection().querySelector('img')
+    const image = getBackgroundImage()
     expect(image).not.toBeNull()
     return image!
   })
   fireEvent.error(image)
-  expect(getNewsletterSection().querySelector('img')).toBeNull()
+  expect(getBackgroundImage()).toBeNull()
   expect(localStorage.getItem(storageKey)).toBeNull()
   secondVisit.unmount()
 
   render(<HomePage />)
-  await waitFor(() => expect(getNewsletterSection().querySelector('img')).not.toBeNull())
+  await waitFor(() => expect(getBackgroundImage()).not.toBeNull())
   expect(fetchMock).toHaveBeenCalledTimes(3)
 })
 
@@ -81,6 +88,6 @@ test('requests a new photo if the stored selection is malformed', async () => {
 
   render(<HomePage />)
 
-  await waitFor(() => expect(getNewsletterSection().querySelector('img')).not.toBeNull())
+  await waitFor(() => expect(getBackgroundImage()).not.toBeNull())
   expect(fetchMock).toHaveBeenCalledTimes(1)
 })

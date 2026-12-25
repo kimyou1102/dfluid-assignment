@@ -1,5 +1,6 @@
 import styled from '@emotion/styled'
 import { useState } from 'react'
+import { NewsletterForm } from './components/NewsletterForm'
 import { NewsletterSection } from './components/NewsletterSection'
 import { ProfileGrid } from './components/ProfileGrid'
 import { PROFILES, PROFILE_SECTION_TITLE } from './constants/profiles'
@@ -19,7 +20,9 @@ export function HomePage() {
           </S_SectionContent>
         </S_ProfileSection>
 
-        <NewsletterSection photoCreditContainer={photoCreditContainer} />
+        <NewsletterSection photoCreditContainer={photoCreditContainer}>
+          <NewsletterForm />
+        </NewsletterSection>
 
         <S_Section aria-labelledby="places-title">
           <S_SectionContent>

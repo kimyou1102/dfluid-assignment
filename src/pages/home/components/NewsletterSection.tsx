@@ -170,7 +170,7 @@ const S_NewsletterNote = styled.p({
 
 const S_NewsletterFormSlot = styled.div({
   maxWidth: '31.25rem',
-  margin: 'clamp(3rem, 7vw, 6.625rem) auto 0',
+  margin: 'clamp(3rem, 7vw, 7.125rem) auto 0',
 })
 
 const S_PhotoCredit = styled.footer({
