@@ -1,0 +1,53 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, expect, test, vi } from 'vitest'
+import { NewsletterForm } from './NewsletterForm'
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+test('blocks invalid submission and resets validation when the input is cleared', () => {
+  render(<NewsletterForm />)
+  const form = screen.getByRole('form', { name: 'Subscribe to our newsletter' })
+  const email = screen.getByRole('textbox', { name: 'Subscribe to our newsletter' })
+  const submit = screen.getByRole('button', { name: 'Subscribe' })
+
+  expect(submit.hasAttribute('disabled')).toBe(true)
+  fireEvent.submit(form)
+  expect(screen.getByRole('status').textContent).toBe('')
+
+  fireEvent.change(email, { target: { value: 'emaildomaincom' } })
+  const error = screen.getByText('Please enter a valid email!')
+  expect(email.getAttribute('aria-invalid')).toBe('true')
+  expect(email.getAttribute('aria-describedby')).toBe(error.id)
+  expect(submit.hasAttribute('disabled')).toBe(true)
+  fireEvent.submit(form)
+  expect(screen.getByRole('status').textContent).toBe('')
+
+  fireEvent.change(email, { target: { value: '' } })
+  expect(screen.queryByText(error.textContent ?? '')).toBeNull()
+  expect(email.hasAttribute('aria-invalid')).toBe(false)
+  expect(email.hasAttribute('aria-describedby')).toBe(false)
+  expect(submit.hasAttribute('disabled')).toBe(true)
+})
+
+test('validates a submission in the page and clears the confirmation after editing', () => {
+  const fetchMock = vi.fn()
+  vi.stubGlobal('fetch', fetchMock)
+  render(<NewsletterForm />)
+  const form = screen.getByRole('form', { name: 'Subscribe to our newsletter' })
+  const email = screen.getByRole<HTMLInputElement>('textbox', { name: 'Subscribe to our newsletter' })
+  const submit = screen.getByRole('button', { name: 'Subscribe' })
+
+  fireEvent.change(email, { target: { value: 'email@domain.com' } })
+  expect(submit.hasAttribute('disabled')).toBe(false)
+  fireEvent.submit(form)
+
+  expect(email.value).toBe('email@domain.com')
+  expect(screen.getByRole('status').textContent).toBe('Email validated.')
+  expect(fetchMock).not.toHaveBeenCalled()
+
+  fireEvent.change(email, { target: { value: 'edited@domain.com' } })
+  expect(screen.getByRole('status').textContent).toBe('')
+})

@@ -1,0 +1,146 @@
+import styled from '@emotion/styled'
+import { useId, useState, type ChangeEvent, type FormEvent } from 'react'
+import sendIcon from '../../../../assets/icon-send.png'
+
+export function NewsletterForm() {
+  const emailId = useId()
+  const labelId = `${emailId}-label`
+  const errorId = `${emailId}-error`
+  const [email, setEmail] = useState({ value: '', typeMismatch: false })
+  const [submitted, setSubmitted] = useState(false)
+  const validation = email.value === '' ? 'default' : email.typeMismatch ? 'invalid' : 'valid'
+  const isInvalid = validation === 'invalid'
+
+  function handleEmailChange(event: ChangeEvent<HTMLInputElement>) {
+    const { value, validity } = event.currentTarget
+    setEmail({ value, typeMismatch: validity.typeMismatch })
+    setSubmitted(false)
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (validation === 'valid') setSubmitted(true)
+  }
+
+  return (
+    <S_NewsletterForm aria-labelledby={labelId} noValidate onSubmit={handleSubmit}>
+      <S_EmailLabel htmlFor={emailId} id={labelId}>Subscribe to our newsletter</S_EmailLabel>
+      <S_EmailControl data-validation={validation}>
+        <S_EmailInput
+          autoComplete="email"
+          autoCapitalize="none"
+          aria-describedby={isInvalid ? errorId : undefined}
+          aria-invalid={isInvalid || undefined}
+          id={emailId}
+          name="email"
+          onChange={handleEmailChange}
+          placeholder="Enter your email"
+          required
+          spellCheck={false}
+          type="email"
+          value={email.value}
+        />
+        <S_SubmitButton type="submit" aria-label="Subscribe" disabled={validation !== 'valid'}>
+          <S_SendIcon src={sendIcon} alt="" width={32} height={32} />
+        </S_SubmitButton>
+      </S_EmailControl>
+      <S_Feedback>
+        {isInvalid && <S_EmailError id={errorId}>Please enter a valid email!</S_EmailError>}
+        <span role="status">{submitted ? 'Email validated.' : ''}</span>
+      </S_Feedback>
+    </S_NewsletterForm>
+  )
+}
+
+const S_NewsletterForm = styled.form({
+  maxWidth: '31.25rem',
+  marginInline: 'auto',
+  color: 'var(--color-page)',
+  fontFamily: 'var(--font-exo)',
+  fontSize: 'var(--control-text-size)',
+  fontWeight: 'var(--font-regular)',
+  letterSpacing: 'var(--text-tracking)',
+  lineHeight: 'normal',
+})
+
+const S_EmailLabel = styled.label({
+  display: 'block',
+  marginBottom: '1rem',
+  fontWeight: 'var(--font-bold)',
+  textAlign: 'center',
+})
+
+const S_EmailControl = styled.div({
+  boxSizing: 'border-box',
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr) 3.5rem',
+  height: 'var(--control-height)',
+  border: '1px solid var(--color-page)',
+  borderRadius: '0.4375rem',
+  backgroundColor: 'rgb(255 255 255 / 10%)',
+  backdropFilter: 'blur(5px)',
+
+  '&[data-validation="valid"]': {
+    borderColor: '#00c300',
+  },
+
+  '&[data-validation="invalid"]': {
+    borderColor: '#ff6633',
+
+    img: { opacity: 0.5 },
+  },
+})
+
+const S_EmailInput = styled.input({
+  boxSizing: 'border-box',
+  minWidth: 0,
+  paddingInline: '0.9375rem',
+  border: 0,
+  borderRadius: '0.375rem 0 0 0.375rem',
+  backgroundColor: 'transparent',
+  color: 'inherit',
+  font: 'inherit',
+  letterSpacing: 'inherit',
+
+  '&::placeholder': { color: 'inherit', opacity: 1 },
+
+  '&:focus-visible': {
+    outline: '2px solid currentColor',
+    outlineOffset: '-4px',
+  },
+})
+
+const S_SubmitButton = styled.button({
+  display: 'grid',
+  placeItems: 'center',
+  padding: 0,
+  border: 0,
+  borderRadius: '0 0.375rem 0.375rem 0',
+  backgroundColor: 'transparent',
+  color: 'inherit',
+  cursor: 'pointer',
+
+  '&:disabled': { cursor: 'default' },
+
+  '&:focus-visible': {
+    outline: '2px solid currentColor',
+    outlineOffset: '-4px',
+  },
+})
+
+const S_SendIcon = styled.img({
+  display: 'block',
+})
+
+const S_Feedback = styled.div({
+  minHeight: '1.25rem',
+  marginTop: '0.625rem',
+  paddingInline: '1rem',
+  lineHeight: '1.25rem',
+  textAlign: 'start',
+})
+
+const S_EmailError = styled.p({
+  margin: 0,
+  color: '#ff6633',
+})
