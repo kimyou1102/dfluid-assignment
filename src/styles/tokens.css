@@ -1,0 +1,36 @@
+:root {
+  --color-page: #ffffff;
+  --color-ink: #000000;
+  --color-ink-translucent: rgb(0 0 0 / 50%);
+
+  --font-exo: 'Exo 2', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-regular: 400;
+  --font-bold: 700;
+  --text-tracking: -0.015em;
+
+  --section-title-size: clamp(2rem, 4vw, 3rem);
+  --section-title-line-height: 1.5;
+  --emphasis-title-size: 1.5rem;
+  --emphasis-title-line-height: 1.5;
+  --body-text-size: clamp(1rem, 1.25vw, 1.125rem);
+  --body-text-line-height: 1.666667;
+  --control-text-size: 1rem;
+
+  --page-max-width: 105rem;
+  --page-gutter: clamp(1rem, 5vw, 5rem);
+  --section-spacing: clamp(3rem, 8vw, 7.5rem);
+  --grid-gap: 1.25rem;
+  --control-height: 3.125rem;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-montserrat);
+  font-size: var(--body-text-size);
+  font-weight: var(--font-regular);
+  line-height: var(--body-text-line-height);
+  letter-spacing: var(--text-tracking);
+}
