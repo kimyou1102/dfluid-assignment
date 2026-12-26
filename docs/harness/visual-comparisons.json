@@ -1,0 +1,71 @@
+[
+  {
+    "id": "f1-profiles",
+    "reference": "artifacts/visual/references/f1-profiles.png",
+    "url": "http://localhost:5173/",
+    "selector": "section[aria-labelledby=\"profiles-title\"]",
+    "viewport": {
+      "width": 1680,
+      "height": 900
+    },
+    "capture": "artifacts/visual/captures/f1-profiles.png"
+  },
+  {
+    "id": "f2-newsletter",
+    "reference": "artifacts/visual/references/f2-newsletter.png",
+    "url": "http://localhost:5173/",
+    "selector": "section[aria-labelledby=\"newsletter-title\"]",
+    "viewport": {
+      "width": 1680,
+      "height": 900
+    },
+    "capture": "artifacts/visual/captures/f2-newsletter.png"
+  },
+  {
+    "id": "f3-default",
+    "reference": "artifacts/visual/references/f3-default.png",
+    "url": "http://127.0.0.1:6006/iframe.html?id=newsletter-newsletter-form--default&viewMode=story",
+    "selector": "form",
+    "readySelector": "form",
+    "viewport": {
+      "width": 1680,
+      "height": 900
+    },
+    "capture": "artifacts/visual/captures/f3-default.png"
+  },
+  {
+    "id": "f3-valid",
+    "reference": "artifacts/visual/references/f3-valid.png",
+    "url": "http://127.0.0.1:6006/iframe.html?id=newsletter-newsletter-form--valid&viewMode=story",
+    "selector": "form",
+    "readySelector": "form input:valid",
+    "viewport": {
+      "width": 1680,
+      "height": 900
+    },
+    "capture": "artifacts/visual/captures/f3-valid.png"
+  },
+  {
+    "id": "f3-invalid",
+    "reference": "artifacts/visual/references/f3-invalid.png",
+    "url": "http://127.0.0.1:6006/iframe.html?id=newsletter-newsletter-form--invalid&viewMode=story",
+    "selector": "form",
+    "readySelector": "form input[aria-invalid=\"true\"]",
+    "viewport": {
+      "width": 1680,
+      "height": 900
+    },
+    "capture": "artifacts/visual/captures/f3-invalid.png"
+  },
+  {
+    "id": "f4-places",
+    "reference": "artifacts/visual/references/f4-places.png",
+    "url": "http://127.0.0.1:6006/iframe.html?id=places-places-section--default&viewMode=story",
+    "selector": "section",
+    "viewport": {
+      "width": 1680,
+      "height": 900
+    },
+    "capture": "artifacts/visual/captures/f4-places.png"
+  }
+]
