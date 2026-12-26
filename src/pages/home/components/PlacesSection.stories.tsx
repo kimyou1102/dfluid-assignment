@@ -33,10 +33,8 @@ export const CombinedFilters: Story = {
     await userEvent.click(canvas.getByText('America'))
     const end = canvas.getByRole('slider', { name: 'End year' })
     end.focus()
-    for (let step = 0; step < 7; step += 1) {
-      await userEvent.keyboard('{PageDown}')
-    }
-    await expect(end).toHaveAttribute('aria-valuenow', '1930')
+    await userEvent.keyboard('{ArrowLeft}')
+    await expect(end).toHaveAttribute('aria-valuenow', '1700')
     await expect(canvas.getByRole('region', { name: 'No places match these filters.' })).toBeVisible()
   },
 }

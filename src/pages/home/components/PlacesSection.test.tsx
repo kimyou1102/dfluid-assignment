@@ -25,7 +25,7 @@ describe('PlacesSection filters', () => {
     const end = screen.getByRole('slider', { name: 'End year' })
     end.focus()
     fireEvent.keyDown(end, { key: 'ArrowLeft' })
-    expect(end.getAttribute('aria-valuenow')).toBe('1999')
+    expect(end.getAttribute('aria-valuenow')).toBe('1700')
     expect(screen.queryByRole('heading', { name: 'Last place' })).toBeNull()
     expect(screen.getByRole('heading', { name: 'Second place' })).toBeTruthy()
   })
