@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [react(), serveBackgroundApi()],
   test: {
     environment: 'jsdom',
+    setupFiles: ['./tests/setup.ts'],
   },
 })
 
