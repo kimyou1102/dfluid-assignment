@@ -40,6 +40,7 @@ export const Invalid: Story = {
   play: async ({ canvas }) => {
     const email = canvas.getByRole('textbox')
     await userEvent.type(email, 'emaildomaincom')
+    await expect(email).not.toHaveAttribute('aria-invalid')
     await userEvent.click(canvas.getByRole('form'))
     await expect(email).toHaveAccessibleDescription('Please enter a valid email!')
     await expect(canvas.getByRole('button', { name: 'Subscribe' })).toBeDisabled()

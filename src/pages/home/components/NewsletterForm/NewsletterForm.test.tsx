@@ -18,6 +18,7 @@ test('blocks invalid submission and resets validation when the input is cleared'
   expect(screen.getByRole('status').textContent).toBe('')
 
   fireEvent.change(email, { target: { value: 'emaildomaincom' } })
+  fireEvent.blur(email)
   const error = screen.getByText('Please enter a valid email!')
   expect(email.getAttribute('aria-invalid')).toBe('true')
   expect(email.getAttribute('aria-describedby')).toBe(error.id)
@@ -50,4 +51,55 @@ test('validates a submission in the page and clears the confirmation after editi
 
   fireEvent.change(email, { target: { value: 'edited@domain.com' } })
   expect(screen.getByRole('status').textContent).toBe('')
+})
+
+test.each(['test@test', 'a@b', 'first.last@test', 'test@test.c'])('rejects %s without a complete domain', (address) => {
+  render(<NewsletterForm />)
+  const email = screen.getByRole('textbox', { name: 'Subscribe to our newsletter' })
+
+  fireEvent.change(email, { target: { value: address } })
+  fireEvent.blur(email)
+
+  expect(email.getAttribute('aria-invalid')).toBe('true')
+  expect(screen.getByRole('button', { name: 'Subscribe' }).hasAttribute('disabled')).toBe(true)
+})
+
+test.each(['test123@test.com', 'test@test.co.kr', 'first.last+news@test.com'])('accepts %s while typing', (address) => {
+  render(<NewsletterForm />)
+
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: address } })
+
+  expect(screen.getByRole('button', { name: 'Subscribe' }).hasAttribute('disabled')).toBe(false)
+})
+
+test('waits until the input loses focus to show an error and clears it once the address is valid', () => {
+  render(<NewsletterForm />)
+  const email = screen.getByRole('textbox', { name: 'Subscribe to our newsletter' })
+
+  fireEvent.change(email, { target: { value: 'test@' } })
+  expect(email.hasAttribute('aria-invalid')).toBe(false)
+  expect(screen.getByRole('button', { name: 'Subscribe' }).hasAttribute('disabled')).toBe(true)
+
+  fireEvent.blur(email)
+  expect(email.getAttribute('aria-invalid')).toBe('true')
+
+  fireEvent.change(email, { target: { value: 'test@test' } })
+  expect(email.getAttribute('aria-invalid')).toBe('true')
+
+  fireEvent.change(email, { target: { value: 'test@test.com' } })
+  expect(email.hasAttribute('aria-invalid')).toBe(false)
+
+  fireEvent.change(email, { target: { value: 'test@test.' } })
+  expect(email.hasAttribute('aria-invalid')).toBe(false)
+})
+
+test('shows the error when Enter is pressed with an incomplete address', () => {
+  render(<NewsletterForm />)
+  const email = screen.getByRole('textbox', { name: 'Subscribe to our newsletter' })
+
+  fireEvent.change(email, { target: { value: 'test@test' } })
+  expect(email.hasAttribute('aria-invalid')).toBe(false)
+
+  fireEvent.keyDown(email, { key: 'Enter' })
+  expect(email.getAttribute('aria-invalid')).toBe('true')
 })

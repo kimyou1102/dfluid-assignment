@@ -1,20 +1,35 @@
 import styled from '@emotion/styled'
-import { useId, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useId, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react'
 import sendIcon from '../../../../../assets/icon-send.png'
+
+const TOP_LEVEL_DOMAIN = /\.[a-z]{2,}$/i
 
 export function NewsletterForm() {
   const emailId = useId()
   const labelId = `${emailId}-label`
   const errorId = `${emailId}-error`
-  const [email, setEmail] = useState({ value: '', typeMismatch: false })
+  const [email, setEmail] = useState({ value: '', isValid: false })
+  const [showError, setShowError] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const validation = email.value === '' ? 'default' : email.typeMismatch ? 'invalid' : 'valid'
+  const validation = email.isValid ? 'valid' : showError ? 'invalid' : 'default'
   const isInvalid = validation === 'invalid'
 
   function handleEmailChange(event: ChangeEvent<HTMLInputElement>) {
     const { value, validity } = event.currentTarget
-    setEmail({ value, typeMismatch: validity.typeMismatch })
+    // type="email" accepts addresses such as test@test, so the domain ending is checked separately.
+    const isValid = !validity.typeMismatch && TOP_LEVEL_DOMAIN.test(value)
+    setEmail({ value, isValid })
+    if (isValid || value === '') setShowError(false)
     setSubmitted(false)
+  }
+
+  function showErrorIfInvalid() {
+    setShowError(email.value !== '' && !email.isValid)
+  }
+
+  function handleEmailKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    // A disabled submit button also blocks the form's submit event on Enter.
+    if (event.key === 'Enter') showErrorIfInvalid()
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -33,7 +48,9 @@ export function NewsletterForm() {
           aria-invalid={isInvalid || undefined}
           id={emailId}
           name="email"
+          onBlur={showErrorIfInvalid}
           onChange={handleEmailChange}
+          onKeyDown={handleEmailKeyDown}
           placeholder="Enter your email"
           required
           spellCheck={false}
