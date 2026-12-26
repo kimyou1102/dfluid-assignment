@@ -122,8 +122,7 @@ const S_EmailInput = styled.input({
   '&::placeholder': { color: 'inherit', opacity: 1 },
 
   '&:focus-visible': {
-    outline: '2px solid currentColor',
-    outlineOffset: '-4px',
+    outline: 'none',
   },
 })
 
