@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
-import type { Place } from '../types/place'
-import { PlaceCard } from './PlaceCard'
+import type { Place } from '../../types/place'
+import { PlaceCard } from '../PlaceCard/PlaceCard'
 
 interface PlaceGridProps {
   places: readonly Place[]

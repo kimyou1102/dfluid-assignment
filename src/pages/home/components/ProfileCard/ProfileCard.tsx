@@ -1,5 +1,5 @@
 import styled from '@emotion/styled'
-import type { Profile } from '../types/profile'
+import type { Profile } from '../../types/profile'
 
 interface ProfileCardProps {
   profile: Profile

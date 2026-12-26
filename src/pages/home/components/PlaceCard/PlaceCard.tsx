@@ -1,5 +1,5 @@
 import styled from '@emotion/styled'
-import type { Place } from '../types/place'
+import type { Place } from '../../types/place'
 
 interface PlaceCardProps {
   place: Place

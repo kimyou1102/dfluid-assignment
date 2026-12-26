@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { useId } from 'react'
-import type { ContinentFilterValue } from '../types/place'
+import type { ContinentFilterValue } from '../../types/place'
 
 interface ContinentFilterProps {
   value: ContinentFilterValue

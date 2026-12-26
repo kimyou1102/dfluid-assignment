@@ -1,9 +1,9 @@
 import styled from '@emotion/styled'
 import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { requestBackgroundPhoto } from '../apis/background'
-import type { BackgroundPhoto } from '../types/backgroundPhoto'
-import { readStoredBackground, saveBackground } from '../utils/backgroundPhoto'
+import { requestBackgroundPhoto } from '../../apis/background'
+import type { BackgroundPhoto } from '../../types/backgroundPhoto'
+import { readStoredBackground, saveBackground } from '../../utils/backgroundPhoto'
 
 interface NewsletterSectionProps {
   photoCreditContainer: HTMLDivElement | null

@@ -1,8 +1,8 @@
 import styled from '@emotion/styled'
 import { useState } from 'react'
-import type { Profile } from '../types/profile'
-import { shuffleProfiles } from '../utils/shuffleProfiles'
-import { ProfileCard } from './ProfileCard'
+import type { Profile } from '../../types/profile'
+import { shuffleProfiles } from '../../utils/shuffleProfiles'
+import { ProfileCard } from '../ProfileCard/ProfileCard'
 
 interface ProfileGridProps {
   profiles: readonly Profile[]

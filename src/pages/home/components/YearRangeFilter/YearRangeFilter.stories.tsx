@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
-import type { YearRange } from '../types/place'
+import type { YearRange } from '../../types/place'
 import { YearRangeFilter } from './YearRangeFilter'
 
 const meta = {

@@ -1,11 +1,11 @@
 import styled from '@emotion/styled'
 import { useId, useRef, useState } from 'react'
-import { PLACES_SECTION_TITLE } from '../constants/places'
-import type { ContinentFilterValue, Place, YearRange } from '../types/place'
-import { filterPlaces } from '../utils/filterPlaces'
-import { ContinentFilter } from './ContinentFilter'
-import { PlaceGrid } from './PlaceGrid'
-import { MAX_YEAR, MIN_YEAR, YearRangeFilter } from './YearRangeFilter'
+import { PLACES_SECTION_TITLE } from '../../constants/places'
+import type { ContinentFilterValue, Place, YearRange } from '../../types/place'
+import { filterPlaces } from '../../utils/filterPlaces'
+import { ContinentFilter } from '../ContinentFilter/ContinentFilter'
+import { PlaceGrid } from '../PlaceGrid/PlaceGrid'
+import { MAX_YEAR, MIN_YEAR, YearRangeFilter } from '../YearRangeFilter/YearRangeFilter'
 
 interface PlacesSectionProps {
   places: readonly Place[]

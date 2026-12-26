@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent } from 'storybook/test'
-import { PLACES } from '../constants/places'
+import { PLACES } from '../../constants/places'
 import { PlacesSection } from './PlacesSection'
 
 const meta = {

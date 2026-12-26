@@ -1,7 +1,7 @@
 import styled from '@emotion/styled'
 import * as Slider from '@radix-ui/react-slider'
 import type { CSSProperties, KeyboardEvent } from 'react'
-import type { YearRange } from '../types/place'
+import type { YearRange } from '../../types/place'
 
 interface YearRangeFilterProps {
   value: YearRange

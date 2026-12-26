@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { useId, useState, type ChangeEvent, type FormEvent } from 'react'
-import sendIcon from '../../../../assets/icon-send.png'
+import sendIcon from '../../../../../assets/icon-send.png'
 
 export function NewsletterForm() {
   const emailId = useId()
