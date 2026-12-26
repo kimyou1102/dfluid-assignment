@@ -6,3 +6,5 @@ storybook-static/
 .env*
 !.env.example
 *.tsbuildinfo
+/*.pdf
+.vercel

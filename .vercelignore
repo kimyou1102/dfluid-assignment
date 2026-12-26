@@ -1,0 +1,8 @@
+.agents/
+docs/
+artifacts/
+AGENTS.md
+STEP.md
+.env*
+/*.pdf
+scripts/
