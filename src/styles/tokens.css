@@ -22,6 +22,7 @@
   --section-spacing: clamp(3rem, 8vw, 7.5rem);
   --grid-gap: 1.25rem;
   --control-height: 3.125rem;
+  --place-card-min-height: 415px;
 }
 
 body {
