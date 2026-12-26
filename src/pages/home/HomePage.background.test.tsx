@@ -46,6 +46,8 @@ test('saves the photo after it loads and uses the same photo on re-entry', async
   fireEvent.load(image)
   expect(JSON.parse(localStorage.getItem(storageKey) ?? 'null')).toEqual(photo)
   expect(email.value).toBe('email@domain.com')
+  expect(screen.getByRole('link', { name: photo.photographer }).getAttribute('href')).toBe(photo.photographerUrl)
+  expect(screen.getByRole('link', { name: 'Unsplash' }).getAttribute('href')).toContain('utm_source=dfluid_assignment')
 
   firstVisit.unmount()
   renderPage()

@@ -1,5 +1,4 @@
 import styled from '@emotion/styled'
-import { useState } from 'react'
 import { NewsletterForm } from './components/NewsletterForm/NewsletterForm'
 import { NewsletterSection } from './components/NewsletterSection/NewsletterSection'
 import { PlacesSection } from './components/PlacesSection/PlacesSection'
@@ -8,10 +7,7 @@ import { ProfileGrid } from './components/ProfileGrid/ProfileGrid'
 import { PROFILES, PROFILE_SECTION_TITLE } from './constants/profiles'
 
 export function HomePage() {
-  const [photoCreditContainer, setPhotoCreditContainer] = useState<HTMLDivElement | null>(null)
-
   return (
-    <>
       <main>
         <S_ProfileSection aria-labelledby="profiles-title">
           <S_SectionContent>
@@ -22,14 +18,12 @@ export function HomePage() {
           </S_SectionContent>
         </S_ProfileSection>
 
-        <NewsletterSection photoCreditContainer={photoCreditContainer}>
+        <NewsletterSection>
           <NewsletterForm />
         </NewsletterSection>
 
         <PlacesSection places={PLACES} />
       </main>
-      <div ref={setPhotoCreditContainer} />
-    </>
   )
 }
 

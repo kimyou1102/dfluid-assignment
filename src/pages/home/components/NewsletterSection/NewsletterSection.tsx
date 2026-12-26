@@ -1,12 +1,10 @@
 import styled from '@emotion/styled'
 import { useEffect, useState, type ReactNode } from 'react'
-import { createPortal } from 'react-dom'
 import { requestBackgroundPhoto } from '../../apis/background'
 import type { BackgroundPhoto } from '../../types/backgroundPhoto'
 import { readStoredBackground, saveBackground } from '../../utils/backgroundPhoto'
 
 interface NewsletterSectionProps {
-  photoCreditContainer: HTMLDivElement | null
   children?: ReactNode
 }
 
@@ -15,9 +13,7 @@ type BackgroundState =
   | { status: 'ready'; photo: BackgroundPhoto }
   | { status: 'unavailable'; photo: null }
 
-const UNSPLASH_LINK = 'https://unsplash.com/?utm_source=dfluid_assignment&utm_medium=referral'
-
-export function NewsletterSection({ photoCreditContainer, children }: NewsletterSectionProps) {
+export function NewsletterSection({ children }: NewsletterSectionProps) {
   const [background, setBackground] = useState<BackgroundState>(() => ({
     status: 'loading',
     photo: readStoredBackground(),
@@ -56,45 +52,45 @@ export function NewsletterSection({ photoCreditContainer, children }: Newsletter
   }
 
   return (
-    <S_NewsletterSection aria-labelledby="newsletter-title" data-background-status={status}>
-      {photo && (
-        <S_Background key={photo.id}>
-          <source media="(min-width: 768px)" srcSet={photo.imageUrl} />
-          <S_BackgroundPhoto
-            src={photo.mobileImageUrl}
-            alt=""
-            decoding="async"
-            data-ready={status === 'ready'}
-            onLoad={handlePhotoLoad}
-            onError={() => setBackground({ status: 'unavailable', photo: null })}
-          />
-        </S_Background>
-      )}
+    <>
+      <S_NewsletterSection aria-labelledby="newsletter-title" data-background-status={status}>
+        {photo && (
+          <S_Background key={photo.id}>
+            <source media="(min-width: 768px)" srcSet={photo.imageUrl} />
+            <S_BackgroundPhoto
+              src={photo.mobileImageUrl}
+              alt=""
+              decoding="async"
+              data-ready={status === 'ready'}
+              onLoad={handlePhotoLoad}
+              onError={() => setBackground({ status: 'unavailable', photo: null })}
+            />
+          </S_Background>
+        )}
 
-      <S_NewsletterContent>
-        <S_NewsletterTitle id="newsletter-title">Sed ut perspiciatis unde omnis</S_NewsletterTitle>
-        <S_NewsletterDescription>
-          There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration
-          in some form, by injected humour, or randomised words which don&apos;t look even slightly believable. If you
-          are going to use a passage of Lorem Ipsum, you need to be sure there isn&apos;t anything embarrassing hidden
-          in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary.
-        </S_NewsletterDescription>
-        <S_Divider />
-        <S_NewsletterNote>
-          Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem
-          aperiam, eaque ipsa quae ab illo inventore.
-        </S_NewsletterNote>
-        {children && <S_NewsletterFormSlot>{children}</S_NewsletterFormSlot>}
-      </S_NewsletterContent>
-
-      {status === 'ready' && photoCreditContainer && createPortal(
+        <S_NewsletterContent>
+          <S_NewsletterTitle id="newsletter-title">Sed ut perspiciatis unde omnis</S_NewsletterTitle>
+          <S_NewsletterDescription>
+            There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration
+            in some form, by injected humour, or randomised words which don&apos;t look even slightly believable. If you
+            are going to use a passage of Lorem Ipsum, you need to be sure there isn&apos;t anything embarrassing hidden
+            in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary.
+          </S_NewsletterDescription>
+          <S_Divider />
+          <S_NewsletterNote>
+            Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem
+            aperiam, eaque ipsa quae ab illo inventore.
+          </S_NewsletterNote>
+          {children && <S_NewsletterFormSlot>{children}</S_NewsletterFormSlot>}
+        </S_NewsletterContent>
+      </S_NewsletterSection>
+      {status === 'ready' && (
         <S_PhotoCredit>
-          Newsletter background photo by <a href={photo.photographerUrl}>{photo.photographer}</a> on{' '}
-          <a href={UNSPLASH_LINK}>Unsplash</a>
-        </S_PhotoCredit>,
-        photoCreditContainer,
+          Photo by <a href={photo.photographerUrl}>{photo.photographer}</a> on{' '}
+          <a href="https://unsplash.com/?utm_source=dfluid_assignment&utm_medium=referral">Unsplash</a>
+        </S_PhotoCredit>
       )}
-    </S_NewsletterSection>
+    </>
   )
 }
 
@@ -173,19 +169,18 @@ const S_NewsletterFormSlot = styled.div({
   margin: 'clamp(3rem, 7vw, 7.125rem) auto 0',
 })
 
-const S_PhotoCredit = styled.footer({
+const S_PhotoCredit = styled.p({
   boxSizing: 'border-box',
   maxWidth: 'var(--page-max-width)',
-  marginInline: 'auto',
-  padding: '1rem var(--page-gutter)',
-  textAlign: 'end',
-  color: 'rgb(0 0 0 / 80%)',
+  margin: '0 auto',
+  padding: '0.5rem var(--page-gutter) 0',
+  color: 'rgb(0 0 0 / 70%)',
   fontSize: '0.875rem',
   lineHeight: '1.375rem',
-  letterSpacing: 'var(--text-tracking)',
+  textAlign: 'end',
   overflowWrap: 'anywhere',
 
-  a: {
+  '& a': {
     color: 'inherit',
     textUnderlineOffset: '0.15em',
   },
