@@ -11,6 +11,6 @@ test('presents the three named sections in page order', () => {
   expect(main.getAllByRole('region')).toEqual([
     main.getByRole('region', { name: /^Snap photos and share like\s+never before$/ }),
     main.getByRole('region', { name: 'Sed ut perspiciatis unde omnis' }),
-    main.getByRole('region', { name: 'Places' }),
+    main.getByRole('region', { name: 'Duis tincidunt ut ligula vitae mollis.' }),
   ])
 })
