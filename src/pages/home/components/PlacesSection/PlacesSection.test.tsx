@@ -14,6 +14,11 @@ const places: readonly Place[] = [
 describe('PlacesSection filters', () => {
   it('updates results when a continent is selected', () => {
     render(<PlacesSection places={places} />)
+    expect(screen.getByRole('status').textContent).toBe('3 places found')
+    fireEvent.click(screen.getByRole('radio', { name: 'Europe' }))
+    expect(screen.getByRole('status').textContent).toBe('2 places found')
+    fireEvent.click(screen.getByRole('radio', { name: 'America' }))
+    expect(screen.getByRole('status').textContent).toBe('1 place found')
     fireEvent.click(screen.getByRole('radio', { name: 'Europe' }))
     expect(screen.getByRole<HTMLInputElement>('radio', { name: 'Europe' }).checked).toBe(true)
     expect(screen.getByRole('heading', { name: 'First place' })).toBeTruthy()
@@ -37,9 +42,11 @@ describe('PlacesSection filters', () => {
     end.focus()
     fireEvent.keyDown(end, { key: 'ArrowLeft' })
     const empty = screen.getByRole('region', { name: 'No places match these filters.' })
+    expect(screen.getByRole('status').textContent).toBe('0 places found')
     expect(within(empty).getByRole('button', { name: 'Reset filters' })).toBeTruthy()
     expect(screen.getByRole<HTMLInputElement>('radio', { name: 'America' }).checked).toBe(true)
     fireEvent.click(within(empty).getByRole('button', { name: 'Reset filters' }))
+    expect(screen.getByRole('status').textContent).toBe('3 places found')
     const all = screen.getByRole<HTMLInputElement>('radio', { name: 'All' })
     expect(all.checked).toBe(true)
     expect(document.activeElement).toBe(all)

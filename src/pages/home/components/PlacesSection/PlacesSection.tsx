@@ -36,7 +36,9 @@ export function PlacesSection({ places }: PlacesSectionProps) {
           <YearRangeFilter value={yearRange} onChange={setYearRange} />
         </S_Filters>
         <S_Results>
-          <S_ResultsAnnouncement role="status">{filteredPlaces.length} places found</S_ResultsAnnouncement>
+          <S_ResultsAnnouncement role="status">
+            {filteredPlaces.length} {filteredPlaces.length === 1 ? 'place' : 'places'} found
+          </S_ResultsAnnouncement>
           {filteredPlaces.length > 0 ? (
             <PlaceGrid places={filteredPlaces} />
           ) : (
@@ -86,20 +88,16 @@ const S_Filters = styled.div({
 })
 
 const S_Results = styled.div({
-  marginTop: '4.1875rem',
-
-  '@media (max-width: 640px)': {
-    marginTop: '2rem',
-  },
+  marginTop: '1.5rem',
 })
 
-const S_ResultsAnnouncement = styled.span({
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  overflow: 'hidden',
-  clipPath: 'inset(50%)',
-  whiteSpace: 'nowrap',
+const S_ResultsAnnouncement = styled.p({
+  margin: '0 0 1.25rem',
+  color: 'var(--color-ink)',
+  fontFamily: 'var(--font-montserrat)',
+  fontSize: 'var(--link-text-size)',
+  fontWeight: 'var(--font-bold)',
+  lineHeight: 'var(--link-text-line-height)',
 })
 
 const S_EmptyResult = styled.div({
