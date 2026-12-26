@@ -13,6 +13,7 @@ export const MAX_YEAR = 2000
 
 const YEAR_MARKS = [1000, 1300, 1700, 2000] as const
 const LAST_MARK_INDEX = YEAR_MARKS.length - 1
+const MIN_STEPS_BETWEEN = 1
 
 function yearToIndex(year: number) {
   return YEAR_MARKS.reduce<number>((closest, mark, index) =>
@@ -22,6 +23,8 @@ function yearToIndex(year: number) {
 export function YearRangeFilter({ value, onChange }: YearRangeFilterProps) {
   const startIndex = yearToIndex(value[0])
   const endIndex = yearToIndex(value[1])
+  const maxStartIndex = Math.max(0, endIndex - MIN_STEPS_BETWEEN)
+  const minEndIndex = Math.min(LAST_MARK_INDEX, startIndex + MIN_STEPS_BETWEEN)
 
   function handleKeyDown(event: KeyboardEvent, thumb: 'start' | 'end') {
     const direction: Record<string, number> = {
@@ -36,8 +39,8 @@ export function YearRangeFilter({ value, onChange }: YearRangeFilterProps) {
 
     event.preventDefault()
     onChange(thumb === 'start'
-      ? [YEAR_MARKS[Math.max(0, Math.min(next, endIndex))], YEAR_MARKS[endIndex]]
-      : [YEAR_MARKS[startIndex], YEAR_MARKS[Math.min(LAST_MARK_INDEX, Math.max(next, startIndex))]])
+      ? [YEAR_MARKS[Math.max(0, Math.min(next, maxStartIndex))], YEAR_MARKS[endIndex]]
+      : [YEAR_MARKS[startIndex], YEAR_MARKS[Math.min(LAST_MARK_INDEX, Math.max(next, minEndIndex))]])
   }
 
   return (
@@ -47,6 +50,7 @@ export function YearRangeFilter({ value, onChange }: YearRangeFilterProps) {
         min={0}
         max={LAST_MARK_INDEX}
         step={1}
+        minStepsBetweenThumbs={MIN_STEPS_BETWEEN}
         value={[startIndex, endIndex]}
         onValueChange={([start, end]) => onChange([YEAR_MARKS[start], YEAR_MARKS[end]])}
         style={{
@@ -70,11 +74,11 @@ export function YearRangeFilter({ value, onChange }: YearRangeFilterProps) {
           </S_YearMark>
         ))}
         <S_Thumb
-          aria-label="Start year" aria-valuemin={MIN_YEAR} aria-valuemax={YEAR_MARKS[endIndex]}
+          aria-label="Start year" aria-valuemin={MIN_YEAR} aria-valuemax={YEAR_MARKS[maxStartIndex]}
           aria-valuenow={YEAR_MARKS[startIndex]} onKeyDown={(event) => handleKeyDown(event, 'start')}
         ><span aria-hidden="true">{YEAR_MARKS[startIndex]}</span></S_Thumb>
         <S_Thumb
-          aria-label="End year" aria-valuemin={YEAR_MARKS[startIndex]} aria-valuemax={MAX_YEAR}
+          aria-label="End year" aria-valuemin={YEAR_MARKS[minEndIndex]} aria-valuemax={MAX_YEAR}
           aria-valuenow={YEAR_MARKS[endIndex]} onKeyDown={(event) => handleKeyDown(event, 'end')}
         ><span aria-hidden="true">{YEAR_MARKS[endIndex]}</span></S_Thumb>
       </S_YearRange>
