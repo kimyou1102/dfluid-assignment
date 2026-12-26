@@ -28,11 +28,11 @@ export function HomePage() {
 }
 
 const S_Section = styled.section({
-  paddingBlock: 'var(--section-spacing)',
+  paddingBlock: 'clamp(3rem, 8vw, 7.5rem)',
 })
 
 const S_ProfileSection = styled(S_Section)({
-  paddingBlockEnd: 'min(var(--section-spacing), 6.875rem)',
+  paddingBlockEnd: 'clamp(3rem, 8vw, 6.875rem)',
 })
 
 const S_SectionContent = styled.div({

@@ -5,6 +5,8 @@ interface PlaceCardProps {
   place: Place
 }
 
+export const PLACE_CARD_MIN_HEIGHT = 415
+
 export function PlaceCard({ place }: PlaceCardProps) {
   return (
     <S_PlaceCard>
@@ -21,10 +23,10 @@ export function PlaceCard({ place }: PlaceCardProps) {
 const S_PlaceCard = styled.article({
   boxSizing: 'border-box',
   minWidth: 0,
-  minHeight: 'var(--place-card-min-height)',
+  minHeight: PLACE_CARD_MIN_HEIGHT,
   padding: '15px 20px 20px',
   borderRadius: 10,
-  backgroundColor: '#ececec',
+  backgroundColor: 'var(--color-card)',
   fontFamily: 'var(--font-montserrat)',
   letterSpacing: 'var(--text-tracking)',
 })
@@ -44,7 +46,7 @@ const S_CardHeading = styled.div({
   alignItems: 'baseline',
   gap: 8,
   marginBottom: 8,
-  fontSize: 16,
+  fontSize: 'var(--control-text-size)',
   lineHeight: 'normal',
 
   '@media (min-width: 1200px) and (max-width: 1439px)': {
@@ -55,12 +57,12 @@ const S_CardHeading = styled.div({
 const S_PlaceTitle = styled.h3({
   margin: 0,
   fontSize: 'inherit',
-  fontWeight: 700,
+  fontWeight: 'var(--font-bold)',
 })
 
 const S_Year = styled.span({
   flexShrink: 0,
-  fontWeight: 400,
+  fontWeight: 'var(--font-regular)',
 })
 
 const S_Description = styled.p({
@@ -69,8 +71,8 @@ const S_Description = styled.p({
   WebkitBoxOrient: 'vertical',
   WebkitLineClamp: 6,
   margin: '20px 0 0',
-  color: 'rgb(0 0 0 / 80%)',
-  fontSize: 14,
-  fontWeight: 400,
+  color: 'var(--color-text-muted)',
+  fontSize: 'var(--small-text-size)',
+  fontWeight: 'var(--font-regular)',
   lineHeight: 'normal',
 })

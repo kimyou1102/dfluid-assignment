@@ -94,15 +94,15 @@ const S_EmailControl = styled.div({
   height: 'var(--control-height)',
   border: '1px solid var(--color-page)',
   borderRadius: '0.4375rem',
-  backgroundColor: 'rgb(255 255 255 / 10%)',
+  backgroundColor: 'var(--color-input-surface)',
   backdropFilter: 'blur(5px)',
 
   '&[data-validation="valid"]': {
-    borderColor: '#00c300',
+    borderColor: 'var(--color-valid)',
   },
 
   '&[data-validation="invalid"]': {
-    borderColor: '#ff6633',
+    borderColor: 'var(--color-invalid)',
 
     img: { opacity: 0.5 },
   },
@@ -159,5 +159,5 @@ const S_Feedback = styled.div({
 
 const S_EmailError = styled.p({
   margin: 0,
-  color: '#ff6633',
+  color: 'var(--color-invalid)',
 })

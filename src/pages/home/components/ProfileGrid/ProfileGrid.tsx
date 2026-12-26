@@ -23,7 +23,7 @@ export function ProfileGrid({ profiles }: ProfileGridProps) {
 const S_ProfileGrid = styled.ul({
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
-  gap: '2rem var(--grid-gap)',
+  gap: '2rem 1.25rem',
   margin: 'clamp(2.5rem, 8vw, 4.375rem) 0 0',
   padding: 0,
   listStyle: 'none',

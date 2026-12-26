@@ -98,7 +98,7 @@ const S_NewsletterSection = styled.section({
   position: 'relative',
   isolation: 'isolate',
   minHeight: '46.25rem',
-  backgroundColor: '#161616',
+  backgroundColor: 'var(--color-background-fallback)',
   color: 'var(--color-page)',
 
   '&::before': {
@@ -147,20 +147,20 @@ const S_NewsletterTitle = styled.h2({
 
 const S_NewsletterDescription = styled.p({
   margin: '1.4375rem 0 0',
-  color: 'rgb(255 255 255 / 80%)',
+  color: 'var(--color-on-dark-text)',
 })
 
 const S_Divider = styled.hr({
   margin: '2rem 0',
   border: 0,
-  borderTop: '1px solid rgb(255 255 255 / 50%)',
+  borderTop: '1px solid var(--color-on-dark-divider)',
 })
 
 const S_NewsletterNote = styled.p({
   margin: 0,
-  color: 'rgb(255 255 255 / 60%)',
-  fontSize: '0.875rem',
-  lineHeight: '1.375rem',
+  color: 'var(--color-on-dark-muted)',
+  fontSize: 'var(--small-text-size)',
+  lineHeight: 'var(--small-text-line-height)',
   letterSpacing: 'var(--text-tracking)',
 })
 
@@ -174,9 +174,9 @@ const S_PhotoCredit = styled.p({
   maxWidth: 'var(--page-max-width)',
   margin: '0 auto',
   padding: '0.5rem var(--page-gutter) 0',
-  color: 'rgb(0 0 0 / 70%)',
-  fontSize: '0.875rem',
-  lineHeight: '1.375rem',
+  color: 'var(--color-text-secondary)',
+  fontSize: 'var(--small-text-size)',
+  lineHeight: 'var(--small-text-line-height)',
   textAlign: 'end',
   overflowWrap: 'anywhere',
 

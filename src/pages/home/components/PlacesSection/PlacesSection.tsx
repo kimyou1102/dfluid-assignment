@@ -5,6 +5,7 @@ import type { ContinentFilterValue, Place, YearRange } from '../../types/place'
 import { filterPlaces } from '../../utils/filterPlaces'
 import { ContinentFilter } from '../ContinentFilter/ContinentFilter'
 import { PlaceGrid } from '../PlaceGrid/PlaceGrid'
+import { PLACE_CARD_MIN_HEIGHT } from '../PlaceCard/PlaceCard'
 import { MAX_YEAR, MIN_YEAR, YearRangeFilter } from '../YearRangeFilter/YearRangeFilter'
 
 interface PlacesSectionProps {
@@ -51,7 +52,7 @@ export function PlacesSection({ places }: PlacesSectionProps) {
 }
 
 const S_PlacesSection = styled.section({
-  paddingBlock: 'var(--section-spacing)',
+  paddingBlock: 'clamp(3rem, 8vw, 7.5rem)',
   backgroundColor: 'var(--color-page)',
 })
 
@@ -108,17 +109,17 @@ const S_EmptyResult = styled.div({
   alignItems: 'center',
   justifyContent: 'center',
   gap: 20,
-  minHeight: 'var(--place-card-min-height)',
+  minHeight: PLACE_CARD_MIN_HEIGHT,
   padding: 24,
   borderRadius: 10,
-  backgroundColor: '#ececec',
+  backgroundColor: 'var(--color-card)',
   textAlign: 'center',
 })
 
 const S_EmptyTitle = styled.p({
   margin: 0,
-  fontSize: 18,
-  fontWeight: 700,
+  fontSize: 'var(--link-text-size)',
+  fontWeight: 'var(--font-bold)',
 })
 
 const S_ResetButton = styled.button({
@@ -128,11 +129,11 @@ const S_ResetButton = styled.button({
   backgroundColor: 'var(--color-ink)',
   color: 'var(--color-page)',
   fontFamily: 'var(--font-exo)',
-  fontSize: 16,
+  fontSize: 'var(--control-text-size)',
   cursor: 'pointer',
 
   '&:focus-visible': {
-    outline: '2px solid #087dc3',
+    outline: '2px solid var(--color-accent-strong)',
     outlineOffset: 3,
   },
 })

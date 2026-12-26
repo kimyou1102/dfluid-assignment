@@ -17,7 +17,7 @@ export function PlaceGrid({ places }: PlaceGridProps) {
 const S_PlaceGrid = styled.div({
   display: 'grid',
   gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-  gap: 'var(--grid-gap)',
+  gap: 20,
 
   '@media (max-width: 1199px)': {
     gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',

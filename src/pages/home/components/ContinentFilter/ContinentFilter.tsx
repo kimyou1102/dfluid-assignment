@@ -92,12 +92,12 @@ const S_OptionLabel = styled.span({
   },
 
   'input:focus-visible + &': {
-    outline: '2px solid #087dc3',
+    outline: '2px solid var(--color-accent-strong)',
     outlineOffset: 2,
   },
 
   '@media (max-width: 480px)': {
     paddingInline: 6,
-    fontSize: '0.875rem',
+    fontSize: 'var(--small-text-size)',
   },
 })

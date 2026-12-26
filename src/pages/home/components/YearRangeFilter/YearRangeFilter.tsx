@@ -121,7 +121,7 @@ const S_Track = styled(Slider.Track)({
   height: 10,
   overflow: 'hidden',
   borderRadius: 999,
-  backgroundColor: '#999999',
+  backgroundColor: 'var(--color-track)',
 })
 
 const S_Range = styled(Slider.Range)({
@@ -140,11 +140,11 @@ const S_YearMark = styled.span({
   width: 40,
   height: 40,
   borderRadius: '50%',
-  backgroundColor: '#999999',
+  backgroundColor: 'var(--color-track)',
   color: 'var(--color-page)',
   fontFamily: 'var(--font-exo)',
-  fontSize: 14,
-  fontWeight: 400,
+  fontSize: 'var(--small-text-size)',
+  fontWeight: 'var(--font-regular)',
   lineHeight: 'normal',
   letterSpacing: 'normal',
   pointerEvents: 'none',
@@ -164,8 +164,8 @@ const S_Thumb = styled(Slider.Thumb)({
   backgroundColor: 'var(--color-ink)',
   color: 'var(--color-page)',
   fontFamily: 'var(--font-exo)',
-  fontSize: 14,
-  fontWeight: 400,
+  fontSize: 'var(--small-text-size)',
+  fontWeight: 'var(--font-regular)',
   lineHeight: 'normal',
   letterSpacing: 'normal',
   cursor: 'grab',
@@ -173,7 +173,7 @@ const S_Thumb = styled(Slider.Thumb)({
   '& > span': { pointerEvents: 'none' },
 
   '&:focus-visible': {
-    outline: '2px solid #087dc3',
+    outline: '2px solid var(--color-accent-strong)',
     outlineOffset: 2,
   },
 

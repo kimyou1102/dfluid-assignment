@@ -48,26 +48,26 @@ const S_ProfileTitle = styled.h2({
 
 const S_ProfileDescription = styled.p({
   margin: '1.5rem 0 0',
-  color: 'rgb(0 0 0 / 80%)',
+  color: 'var(--color-text-muted)',
 })
 
 const S_LearnMore = styled.a({
   display: 'inline-block',
   marginTop: '1.5rem',
-  color: '#18a0fb',
+  color: 'var(--color-link)',
   fontFamily: 'var(--font-exo)',
-  fontSize: '1.125rem',
+  fontSize: 'var(--link-text-size)',
   fontWeight: 'var(--font-bold)',
-  lineHeight: '1.875rem',
+  lineHeight: 'var(--link-text-line-height)',
   letterSpacing: 'var(--text-tracking)',
   textDecoration: 'none',
 
   '&:hover': {
-    color: '#087dc3',
+    color: 'var(--color-accent-strong)',
   },
 
   '&:focus-visible': {
-    color: '#087dc3',
+    color: 'var(--color-accent-strong)',
     outline: '2px solid currentColor',
     outlineOffset: 4,
   },

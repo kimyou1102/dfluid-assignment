@@ -2,6 +2,19 @@
   --color-page: #ffffff;
   --color-ink: #000000;
   --color-ink-translucent: rgb(0 0 0 / 50%);
+  --color-input-surface: rgb(255 255 255 / 10%);
+  --color-valid: #00c300;
+  --color-invalid: #ff6633;
+  --color-text-muted: rgb(0 0 0 / 80%);
+  --color-text-secondary: rgb(0 0 0 / 70%);
+  --color-on-dark-text: rgb(255 255 255 / 80%);
+  --color-on-dark-muted: rgb(255 255 255 / 60%);
+  --color-on-dark-divider: rgb(255 255 255 / 50%);
+  --color-link: #18a0fb;
+  --color-accent-strong: #087dc3;
+  --color-track: #999999;
+  --color-card: #ececec;
+  --color-background-fallback: #161616;
 
   --font-exo: 'Exo 2', sans-serif;
   --font-montserrat: 'Montserrat', sans-serif;
@@ -16,13 +29,14 @@
   --body-text-size: clamp(1rem, 1.25vw, 1.125rem);
   --body-text-line-height: 1.666667;
   --control-text-size: 1rem;
+  --small-text-size: 0.875rem;
+  --small-text-line-height: 1.375rem;
+  --link-text-size: 1.125rem;
+  --link-text-line-height: 1.875rem;
 
   --page-max-width: 105rem;
   --page-gutter: clamp(1rem, 5vw, 5rem);
-  --section-spacing: clamp(3rem, 8vw, 7.5rem);
-  --grid-gap: 1.25rem;
   --control-height: 3.125rem;
-  --place-card-min-height: 415px;
 }
 
 body {
