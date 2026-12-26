@@ -1,6 +1,6 @@
-import profileOnePhoto from '../../../../assets/profile-1.png'
-import profileTwoPhoto from '../../../../assets/profile-2.png'
-import profileThreePhoto from '../../../../assets/profile-3.png'
+import profileOnePhoto from '../../../../assets/optimized/profile-1.webp'
+import profileTwoPhoto from '../../../../assets/optimized/profile-2.webp'
+import profileThreePhoto from '../../../../assets/optimized/profile-3.webp'
 import type { Profile } from '../types/profile'
 
 export const PROFILE_SECTION_TITLE = 'Snap photos and share like\nnever before'

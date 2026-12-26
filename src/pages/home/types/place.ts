@@ -9,5 +9,6 @@ export interface Place {
   continent: Continent
   description: string
   imageSrc: string
+  imageSrcSet?: string
   imageAlt: string
 }

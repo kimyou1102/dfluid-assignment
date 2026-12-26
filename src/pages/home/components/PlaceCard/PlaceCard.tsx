@@ -7,6 +7,14 @@ interface PlaceCardProps {
 
 export const PLACE_CARD_MIN_HEIGHT = 415
 
+// Rendered image width in the 4, 2 and 1 column layouts of PlaceGrid, without page gutters, gaps and card padding.
+const IMAGE_SIZES = [
+  '(min-width: 1600px) 325px',
+  '(min-width: 1200px) calc(22.5vw - 55px)',
+  '(min-width: 640px) calc(45vw - 50px)',
+  'calc(90vw - 40px)',
+].join(', ')
+
 export function PlaceCard({ place }: PlaceCardProps) {
   return (
     <S_PlaceCard>
@@ -14,7 +22,16 @@ export function PlaceCard({ place }: PlaceCardProps) {
         <S_PlaceTitle>{place.title}</S_PlaceTitle>
         <S_Year>{place.year}</S_Year>
       </S_CardHeading>
-      <S_PlaceImage src={place.imageSrc} alt={place.imageAlt} width={360} height={227} loading="lazy" decoding="async" />
+      <S_PlaceImage
+        src={place.imageSrc}
+        srcSet={place.imageSrcSet}
+        sizes={IMAGE_SIZES}
+        alt={place.imageAlt}
+        width={360}
+        height={227}
+        loading="lazy"
+        decoding="async"
+      />
       <S_Description>{place.description}</S_Description>
     </S_PlaceCard>
   )
