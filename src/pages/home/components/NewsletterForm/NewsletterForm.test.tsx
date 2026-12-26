@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
+import { NotificationToaster } from '../../../../components/NotificationToaster/NotificationToaster'
 import { NewsletterForm } from './NewsletterForm'
 
 afterEach(() => {
@@ -15,7 +16,7 @@ test('blocks invalid submission and resets validation when the input is cleared'
 
   expect(submit.hasAttribute('disabled')).toBe(true)
   fireEvent.submit(form)
-  expect(screen.getByRole('status').textContent).toBe('')
+  expect(screen.queryByText('Email validated.')).toBeNull()
 
   fireEvent.change(email, { target: { value: 'emaildomaincom' } })
   fireEvent.blur(email)
@@ -24,7 +25,7 @@ test('blocks invalid submission and resets validation when the input is cleared'
   expect(email.getAttribute('aria-describedby')).toBe(error.id)
   expect(submit.hasAttribute('disabled')).toBe(true)
   fireEvent.submit(form)
-  expect(screen.getByRole('status').textContent).toBe('')
+  expect(screen.queryByText('Email validated.')).toBeNull()
 
   fireEvent.change(email, { target: { value: '' } })
   expect(screen.queryByText(error.textContent ?? '')).toBeNull()
@@ -33,10 +34,10 @@ test('blocks invalid submission and resets validation when the input is cleared'
   expect(submit.hasAttribute('disabled')).toBe(true)
 })
 
-test('validates a submission in the page and clears the confirmation after editing', () => {
+test('shows a success toast for a valid submission without sending a request', async () => {
   const fetchMock = vi.fn()
   vi.stubGlobal('fetch', fetchMock)
-  render(<NewsletterForm />)
+  render(<><NewsletterForm /><NotificationToaster /></>)
   const form = screen.getByRole('form', { name: 'Subscribe to our newsletter' })
   const email = screen.getByRole<HTMLInputElement>('textbox', { name: 'Subscribe to our newsletter' })
   const submit = screen.getByRole('button', { name: 'Subscribe' })
@@ -46,11 +47,9 @@ test('validates a submission in the page and clears the confirmation after editi
   fireEvent.submit(form)
 
   expect(email.value).toBe('email@domain.com')
-  expect(screen.getByRole('status').textContent).toBe('Email validated.')
+  expect(await screen.findByText('Email validated.')).toBeTruthy()
   expect(fetchMock).not.toHaveBeenCalled()
 
-  fireEvent.change(email, { target: { value: 'edited@domain.com' } })
-  expect(screen.getByRole('status').textContent).toBe('')
 })
 
 test.each(['test@test', 'a@b', 'first.last@test', 'test@test.c'])('rejects %s without a complete domain', (address) => {

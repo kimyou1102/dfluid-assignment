@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent } from 'storybook/test'
+import { NotificationToaster } from '../../../../components/NotificationToaster/NotificationToaster'
 import { NewsletterForm } from './NewsletterForm'
 
 const meta = {
@@ -14,6 +15,7 @@ const meta = {
         backgroundColor: '#666',
       }}>
         <Story />
+        <NotificationToaster />
       </div>
     ),
   ],
@@ -54,7 +56,7 @@ export const SubmitWithKeyboard: Story = {
     await expect(email).toHaveFocus()
     await userEvent.type(email, 'email@domain.com')
     await userEvent.keyboard('{Enter}')
-    await expect(canvas.getByRole('status')).toHaveTextContent('Email validated.')
+    await expect(await canvas.findByText('Email validated.')).toBeVisible()
     await expect(email).toHaveValue('email@domain.com')
   },
 }

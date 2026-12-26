@@ -1,5 +1,6 @@
 import styled from '@emotion/styled'
 import { useId, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react'
+import { toast } from 'sonner'
 import sendIcon from '../../../../../assets/icon-send.png'
 
 const TOP_LEVEL_DOMAIN = /\.[a-z]{2,}$/i
@@ -10,7 +11,6 @@ export function NewsletterForm() {
   const errorId = `${emailId}-error`
   const [email, setEmail] = useState({ value: '', isValid: false })
   const [showError, setShowError] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
   const validation = email.isValid ? 'valid' : showError ? 'invalid' : 'default'
   const isInvalid = validation === 'invalid'
 
@@ -20,7 +20,6 @@ export function NewsletterForm() {
     const isValid = !validity.typeMismatch && TOP_LEVEL_DOMAIN.test(value)
     setEmail({ value, isValid })
     if (isValid || value === '') setShowError(false)
-    setSubmitted(false)
   }
 
   function showErrorIfInvalid() {
@@ -34,7 +33,7 @@ export function NewsletterForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (validation === 'valid') setSubmitted(true)
+    if (validation === 'valid') toast.success('Email validated.')
   }
 
   return (
@@ -63,7 +62,6 @@ export function NewsletterForm() {
       </S_EmailControl>
       <S_Feedback>
         {isInvalid && <S_EmailError id={errorId}>Please enter a valid email!</S_EmailError>}
-        <span role="status">{submitted ? 'Email validated.' : ''}</span>
       </S_Feedback>
     </S_NewsletterForm>
   )
