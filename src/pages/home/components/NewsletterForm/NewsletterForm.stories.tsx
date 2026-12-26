@@ -56,7 +56,7 @@ export const SubmitWithKeyboard: Story = {
     await expect(email).toHaveFocus()
     await userEvent.type(email, 'email@domain.com')
     await userEvent.keyboard('{Enter}')
-    await expect(await canvas.findByText('Email validated.')).toBeVisible()
+    await expect(await canvas.findByText('Successfully subscribed!')).toBeVisible()
     await expect(email).toHaveValue('email@domain.com')
   },
 }

@@ -33,7 +33,15 @@ export function NewsletterForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (validation === 'valid') toast.success('Email validated.')
+    if (validation === 'valid') {
+      toast.success('Successfully subscribed!', {
+        style: {
+          background: 'var(--color-valid)',
+          borderColor: 'var(--color-valid)',
+          color: 'var(--color-ink)',
+        },
+      })
+    }
   }
 
   return (

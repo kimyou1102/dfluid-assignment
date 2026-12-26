@@ -16,7 +16,7 @@ test('blocks invalid submission and resets validation when the input is cleared'
 
   expect(submit.hasAttribute('disabled')).toBe(true)
   fireEvent.submit(form)
-  expect(screen.queryByText('Email validated.')).toBeNull()
+  expect(screen.queryByText('Successfully subscribed!')).toBeNull()
 
   fireEvent.change(email, { target: { value: 'emaildomaincom' } })
   fireEvent.blur(email)
@@ -25,7 +25,7 @@ test('blocks invalid submission and resets validation when the input is cleared'
   expect(email.getAttribute('aria-describedby')).toBe(error.id)
   expect(submit.hasAttribute('disabled')).toBe(true)
   fireEvent.submit(form)
-  expect(screen.queryByText('Email validated.')).toBeNull()
+  expect(screen.queryByText('Successfully subscribed!')).toBeNull()
 
   fireEvent.change(email, { target: { value: '' } })
   expect(screen.queryByText(error.textContent ?? '')).toBeNull()
@@ -47,7 +47,7 @@ test('shows a success toast for a valid submission without sending a request', a
   fireEvent.submit(form)
 
   expect(email.value).toBe('email@domain.com')
-  expect(await screen.findByText('Email validated.')).toBeTruthy()
+  expect(await screen.findByText('Successfully subscribed!')).toBeTruthy()
   expect(fetchMock).not.toHaveBeenCalled()
 
 })
