@@ -1,14 +1,20 @@
 import styled from '@emotion/styled'
+import { useRef } from 'react'
 import { NewsletterForm } from './components/NewsletterForm/NewsletterForm'
 import { NewsletterSection } from './components/NewsletterSection/NewsletterSection'
+import { NewsletterShortcut } from './components/NewsletterShortcut/NewsletterShortcut'
 import { PlacesSection } from './components/PlacesSection/PlacesSection'
 import { PLACES } from './constants/places'
 import { ProfileGrid } from './components/ProfileGrid/ProfileGrid'
 import { PROFILES, PROFILE_SECTION_TITLE } from './constants/profiles'
 
 export function HomePage() {
+  const emailRef = useRef<HTMLInputElement>(null)
+
   return (
       <main>
+        <NewsletterShortcut emailRef={emailRef} />
+
         <S_ProfileSection aria-labelledby="profiles-title">
           <S_SectionContent>
             <S_ProfileSectionTitle as="h1" id="profiles-title">
@@ -19,7 +25,7 @@ export function HomePage() {
         </S_ProfileSection>
 
         <NewsletterSection>
-          <NewsletterForm />
+          <NewsletterForm emailRef={emailRef} />
         </NewsletterSection>
 
         <PlacesSection places={PLACES} />

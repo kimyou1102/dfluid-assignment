@@ -1,11 +1,15 @@
 import styled from '@emotion/styled'
-import { useId, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react'
+import { useId, useState, type ChangeEvent, type FormEvent, type KeyboardEvent, type Ref } from 'react'
 import { toast } from 'sonner'
 import sendIcon from '../../../../../assets/icon-send.png'
 
 const TOP_LEVEL_DOMAIN = /\.[a-z]{2,}$/i
 
-export function NewsletterForm() {
+interface NewsletterFormProps {
+  emailRef?: Ref<HTMLInputElement>
+}
+
+export function NewsletterForm({ emailRef }: NewsletterFormProps) {
   const emailId = useId()
   const labelId = `${emailId}-label`
   const errorId = `${emailId}-error`
@@ -49,6 +53,7 @@ export function NewsletterForm() {
       <S_EmailLabel htmlFor={emailId} id={labelId}>Subscribe to our newsletter</S_EmailLabel>
       <S_EmailControl data-validation={validation}>
         <S_EmailInput
+          ref={emailRef}
           autoComplete="email"
           autoCapitalize="none"
           aria-describedby={isInvalid ? errorId : undefined}
